@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Breafric — Scholarships & Placements to China</title>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-MQ6rSg1..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======================
+       Variables & Reset
+       ====================== */
+    :root{
+      --red:#c30b0b;
+      --black:#0b0b0b;
+      --white:#ffffff;
+      --radius:12px;
+      --container:1200px;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      color:#111;background:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* ======================
+       Header / Nav
+       ====================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.9s cubic-bezier(0.22, 1.61, 0.36, 1);
+}
+
+/* When visible */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Optional stronger bounce */
+.reveal.bounce {
+    transition: all 1s cubic-bezier(0.28, 1.40, 0.25, 1);
+}
+
+    * {
+            margin: 0;
+            padding: 0.5rem;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4; /* just to see transparent effect */
+            color: #111;
+        }
+ .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      color: #000000;
+      line-height: 1;
+    }
+    .logo .red-dot {
+      color: #da1e1e;
+      margin-right: 2px;
+    }
+
+    /* --- desktop menu (horizontal) --- */
+    .desktop-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      height: 100%;
+    }
+
+    .menu-item {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: none;
+      padding: 0 1.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #222;
+      height: 100%;
+      cursor: pointer;
+      transition: 0.1s;
+      letter-spacing: 0.3px;
+      border-bottom: 3px solid transparent; /* kept transparent for active, no red line unless active */
+      white-space: nowrap;
+    }
+    .menu-btn a{
+      color: #222;
+      cursor: pointer;
+      font-style: bold;
+      white-space: nowrap;
+    }
+    .menu-btn a:hover{
+      color: #da1e1e;
+    }
+    .menu-btn:hover {
+      color: #da1e1e;
+    }
+
+    .menu-btn.active {
+      border-bottom-color: #da1e1e; /* only active page gets thin red line */
+      color: #000000;
+      font-weight: 600;
+    }
+
+    /* dropdown panel – clean, minimal */
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 0;
+      background: #ffffff;
+      border: 1px solid #e0e0e0; /* neutral grey border */
+      border-top: none;
+      min-width: 240px;
+      padding: 1rem 0;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-2px);
+      transition: 0.2s ease;
+      z-index: 600;
+    }
+
+    .logo img{
+      width: 100px;
+      height: 100px;
+    }
+
+    .menu-item:hover .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-panel a {
+      display: block;
+      padding: 0.7rem 1.8rem;
+      color: #1e1e1e;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 450;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .dropdown-panel a:hover {
+      background: #f2f2f2;
+      border-left-color: #da1e1e; /* subtle red accent on hover */
+      color: #000000;
+    }
+
+    /* login button (desktop) - minimal */
+    .login-btn-desktop {
+      background: #000000;
+      border: 2px solid #000000; /* black border, no red */
+      padding: 0.5rem 2rem;
+      border-radius: 0px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-left: 1rem;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .login-btn-desktop:hover {
+      background: #da1e1e;
+      border-color: #da1e1e; /* red on hover, but no permanent red stroke */
+      color: #ffffff;
+    }
+
+    /* --- mobile hamburger + drawer --- */
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      width: 48px;
+      height: 48px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 2px solid #000000;
+      background: #ffffff;
+    }
+    .mobile-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #000000;
+      transition: 0.2s;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 320px;
+      max-width: 85%;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #e0e0e0; /* neutral grey border, no red */
+      box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+      z-index: 900;
+      padding: 2.5rem 1.5rem 2rem;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.35);
+      z-index: 800;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.25s;
+    }
+    .drawer-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* mobile menu list */
+    .mobile-menu-list {
+      list-style: none;
+    }
+    .mobile-menu-item {
+      margin-bottom: 0.2rem;
+    }
+
+    .mobile-menu-btn  {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1rem 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: left;
+      color: #000000;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn a{
+          width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1rem 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: left;
+      color: #000000;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+   
+
+
+    .mobile-menu-btn .active{
+      color: #da1e1e;
+      font-weight: 500;
+    }
+    .mobile-menu-btn :hover{
+      color: #da1e1e;
+      font-weight: 500;
+
+    }
+
+
+    .mobile-submenu {
+      list-style: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      background: #fafafa;
+      padding-left: 1rem;
+    }
+
+    
+
+    
+
+
+
+    .mobile-submenu a.show {
+      max-height: 280px;
+      margin-bottom: 0.8rem;
+    }
+    .mobile-submenu a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: #333;
+      text-decoration: none;
+      font-size: 1rem;
+      border-left: 2px solid transparent;
+      transition: 0.1s;
+    }
+.mobile-submenu a.show {
+      max-height: 280px;
+      margin-bottom: 0.8rem;
+    }
+
+    .mobile-submenu a:hover {
+      border-left-color: #da1e1e;
+      background: #f0f0f0;
+    }
+
+    .mobile-login-btn {
+      width: 100%;
+      background: #000000;
+      border: 2px solid #000000; /* black border */
+      padding: 1rem;
+      font-weight: 700;
+      color: white;
+      font-size: 1.2rem;
+      margin-top: 2rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .mobile-login-btn:hover {
+      background: #da1e1e;
+      border-color: #da1e1e;
+      color: white;
+    }
+
+    /* main content area */
+    .content {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      width: 100%;
+    }
+
+    .page-card {
+      background: #ffffff;
+      border: 1px solid #eaeaea; /* very light grey border */
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-card h1 {
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: #000000;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .page-card p {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+
+    .hint {
+      background: #000000;
+      color: #ffffff;
+      padding: 1rem 2rem;
+      border-left: 4px solid #da1e1e; /* subtle red accent only on hint */
+      font-weight: 450;
+      display: inline-block;
+    }
+
+    /* --- LOGIN CARD (professional, minimal) --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .login-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0; /* neutral grey border */
+      padding: 2.5rem 2.5rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.3);
+    }
+    .login-card h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 2rem;
+    }
+    .field {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .field label {
+      display: block;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #ddd;
+      font-size: 1rem;
+      transition: 0.1s;
+      background: #fff;
+    }
+    .field input:focus {
+      border-color: #000000;
+      outline: none;
+    }
+    .login-action {
+      width: 100%;
+      background: #000000;
+      border: 2px solid #000000;
+      padding: 1rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.1s;
+      margin: 1.5rem 0 0.8rem;
+    }
+    .login-action:hover {
+      background: #da1e1e;
+      border-color: #da1e1e;
+    }
+    .cancel-link {
+      background: transparent;
+      border: none;
+      color: #444;
+      text-decoration: underline;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .cancel-link:hover {
+      color: #da1e1e;
+    }
+
+    /* responsive breakpoints */
+    @media (max-width: 1023px) {
+      .desktop-menu {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+    }
+    @media (min-width: 1024px) {
+      .mobile-drawer, .drawer-overlay {
+        display: none;
+      }
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+ 
+
+       
+        /* dummy hero to show fixed and transparency */
+      
+        .hero-section span {
+            color: #c00;
+            font-size: 4rem;
+        }
+
+        .content-placeholder {
+            height: 120vh;
+            background: #eee;
+            padding: 6rem 2rem 2rem;
+            font-size: 2rem;
+            color: #222;
+        }
+
+        .content-placeholder p {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            color: black;
+        }
+
+        /* logo inline svg (breafric with red dot) */
+        .breafric-logo-svg {
+            display: flex;
+            align-items: center;
+            gap: 0px;
+        }
+        .logo-text {
+            font-weight: 800;
+            font-size: 2rem;
+            background: black;
+            color: white;
+            padding: 0.2rem 0.6rem 0.2rem 1rem;
+            border-radius: 40px 0 0 40px;
+            letter-spacing: -0.5px;
+        }
+        .logo-accent {
+            background: #c00;
+            color: white;
+            font-weight: 800;
+            font-size: 2rem;
+            padding: 0.2rem 1rem 0.2rem 0.5rem;
+            border-radius: 0 40px 40px 0;
+            margin-left: -4px;
+        }
+        .logo-img-small {
+            height: 44px;
+            width: auto;
+            display: flex;
+            align-items: center;
+        }
+ 
+
+    /* ======================
+       Hero
+       ====================== */
+    .hero{
+      min-height:72vh;display:grid;align-items:center;position:relative;overflow:hidden;
+    }
+    .hero .bg{
+      position:absolute;inset:0;background-image:url("images/Image_fx (65).png");background-size:cover;background-position:center;filter:brightness(.55); background: 
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),;;
+    }
+    .hero .container{max-width:var(--container);margin:0 auto;padding:300px 24px;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .hero .left{max-width:720px;color:#fff}
+    .hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 12px;line-height:1.02}
+    .hero p{margin:0 0 18px;opacity:0.95}
+    .cta{display:flex;gap:12px}
+    .cta .primary{background:var(--red);color:var(--white);padding:12px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+    .cta .ghost{background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;padding:11px 16px;border-radius:10px}
+
+    /* ======================
+       Sections common
+       ====================== */
+    section{padding:60px 20px}
+    .section-title{max-width:var(--container);margin:0 auto 28px;padding:0 20px}
+    .section-title h2{margin:0;font-size:22px}
+    .section-inner{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    /* ======================
+       Achievements
+       ====================== */
+    .achievements-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .stat{background:#fff;border-radius:12px;padding:22px;box-shadow:0 6px 20px rgba(11,11,11,0.06);text-align:center}
+    .stat h3{margin:0;font-size:28px;color:var(--red)}
+    .stat p{margin:8px 0 0;color:#666}
+    @media(max-width:900px){.achievements-grid{grid-template-columns:repeat(1,1fr)}}
+
+    /* ======================
+       About
+       ====================== */
+    .about{background:#fafafa;border-top:1px solid #f0f0f0; box-shadow: #666;}
+    .about .card{padding:24px;border-radius:12px;background:linear-gradient(180deg,var(--white),#fbfbfb);box-shadow:0 6px 20px rgba(11,11,11,0.03)}
+
+    /* ======================
+       Why Choose
+       ====================== */
+    .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .reason{background:var(--white);padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(11,11,11,0.04);display:flex;gap:12px;align-items:flex-start}
+    .reason i{font-size:26px;color:var(--red);min-width:46px}
+    @media(max-width:900px){.reasons{grid-template-columns:repeat(1,1fr)}}
+
+    /* ======================
+       Steps
+       ====================== */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbfb);box-shadow:0 10px 30px rgba(11,11,11,0.04);text-align:center}
+    .step i{font-size:28px;color:var(--red);margin-bottom:10px}
+    @media(max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.steps{grid-template-columns:repeat(1,1fr)}}
+
+    /* ======================
+       Testimonials
+       ====================== */
+    .testimonials{position:relative}
+    .carousel{overflow:hidden;border-radius:12px}
+    .slides{display:flex;transition:transform .6s ease}
+    .slide{min-width:100%;padding:28px;background:linear-gradient(180deg,#fff,#f8f8f8);box-shadow:0 10px 30px rgba(11,11,11,0.04)}
+    .slide p{margin:0 0 12px}
+    .slide .who{font-weight:700}
+
+    /*===================================How to register
+    ===================================*/
+    /* Animated Expandable Sections */
+.expand-content{max-height:0;overflow:hidden;transition:max-height 0.5s ease;padding:0 70px;border-radius:6px;margin:10px auto;max-width:700px;text-align:left}
+.expand-content.open{padding:60px}
+
+
+.apply-box{background:#fff;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1);padding:20px;max-width:800px;margin:20px auto}
+.apply-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.apply-header h3{margin:0}
+.arrow{font-size:1.2rem;transition:transform .3s ease}
+@media(max-width:768px){.nav{display:none;flex-direction:column;background:#000;width:100%;padding:15px}.nav.show{display:flex}.menu-toggle{display:block}.contact-double{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:10px}}
+
+    /* ======================
+       Contact
+       ====================== */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-left{border-radius:12px;padding:18px;background:var(--white);box-shadow:0 6px 20px rgba(11,11,11,0.04)}
+    .contact-right{border-radius:12px;padding:18px;background:linear-gradient(180deg,#fff,#fbfbfb);box-shadow:0 6px 20px rgba(11,11,11,0.04)}
+    .contact-left .meta p{margin:8px 0}
+    .form-group{margin-bottom:12px}
+    .form-group label{display:block;font-size:13px;margin-bottom:6px}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6}
+    .form-submit{background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+    @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+    /* ======================
+       Footer
+       ====================== */
+    footer{background:#0b0b0b;color:#fff;padding:40px 20px}
+    .footer-grid{max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .footer-grid h4{margin-top:0}
+    .socials a{display:inline-block;margin-right:8px}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding:16px 20px;margin-top:18px;text-align:center;color:rgba(255,255,255,0.6)}
+    @media(max-width:900px){.footer-grid{grid-template-columns:repeat(1,1fr)}}
+
+    /* ======================
+       Floating WhatsApp
+       ====================== */
+    .whatsapp{position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,var(--red),#a30a0a);color:#fff;padding:14px;border-radius:999px;box-shadow:0 8px 30px rgba(195,11,11,0.25);z-index:999;display:flex;gap:10px;align-items:center}
+    .whatsapp:hover{transform:translateY(-4px);transition:all .18s}
+
+    /* Reveal animation helpers */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="images\20260312_131953.png">
+    </div>
+
+    <!-- DESKTOP MENU (horizontal, no red stroke) -->
+    <div class="desktop-menu">
+      <!-- home -->
+      <div class="menu-item" data-page="home">
+        <button class="menu-btn" ><a href="home.html">Home</a></button>
+        <div class="dropdown-panel">
+          <a href="#About us">About Us</a>
+          <a href="#Our Divisions">Our divisions</a>
+          <a href="#Why Choose Us ">Why Choose Us</a>
+          <a href="#Trusted By">Our Trusted Partners</a>
+          <a href="#Contact Us">Contact Us</a>
+        </div>
+      </div>
+      <!-- academy -->
+      <div class="menu-item"   >
+        <button class="menu-btn"><a href="academy.html">Academy</a></button>
+        <div class="dropdown-panel">
+          <a href="#acheivements">Our achievements</a>
+          <a href="#About">About Breafric Academy</a>
+          <a href="#why">Why Us</a>
+          <a href="#Services">Services</a>
+          <a href="#Testimionials">Testimionials</a>
+           <a href="#Apply">Apply Now</a>
+            <a href="#Contact">Contact Us</a>
+        </div>
+      </div>
+      <!-- autofix -->
+      <div class="menu-item" data-page="skills">
+        <button class="menu-btn" id="deskAutofix"><a href="skill.html">Skill</a></button>
+        <div class="dropdown-panel">
+          <a href="#Choose">Choose Us</a>
+          <a href="#Courses">Courses and Duration</a>
+          <a href="#apply">Apply Now</a>
+          <a href="#testimionials">Testimionials</a>
+           <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+      <!-- mobifix -->
+      <div class="menu-item" data-page="mobifix">
+        <button class="menu-btn" id="deskMobifix"><a href="mobi-fix.html">Mobifix</a></button>
+        <div class="dropdown-panel">
+          <a href="#">Why Us</a>
+          <a href="#">Speak with a technician</a>
+          <a href="#">Report Phone Problem</a>
+          <a href="#">Upload Phone Photo</a>
+          <a href="#">Testimionials</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+      <!-- skills -->
+      <div class="menu-item" data-page="autofix">
+        <button class="menu-btn" id="deskAutofix"><a href=autofix.html>Autofix</a><button>
+        <div class="dropdown-panel">
+          <a href="#">Our Services</a>
+          <a href="#">Choose Us</a>
+          <a href="#">Book Online</a>
+          <a href="#">Trusted By</a>
+         <a href="#">Testimionials</a>
+         <a href="#">Contact Us</a> 
+        </div>
+      </div>
+
+      <button class="login-btn-desktop" id="desktopLoginBtn">LOGIN</button>
+    </div>
+
+    <!-- mobile toggle (hamburger) -->
+    <button class="mobile-toggle" id="mobileToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- mobile drawer (slide-in) -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <ul class="mobile-menu-list">
+    <li class="mobile-menu-item" data-page="home">
+      <button class="mobile-menu-btn" id="mobHome"><a href=home.html>HOME</a></button>
+      <ul class="mobile-submenu" id="mobSubHome">
+        <li><a href="#">CORPORATE OVERVIEW</a></li><li><a href="#">GLOBAL PRESENCE</a></li><li><a href="#">INVESTOR RELATIONS</a></li><li><a href="#">CAREERS</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="academy">
+      <button class="mobile-menu-btn" id="mobAcademy"><a href=academy.html>ACADEMY</a></button>
+      <ul class="mobile-submenu" id="mobSubAcademy">
+        <li><a href="#">LEADERSHIP PROGRAM</a></li><li><a href="#">TECHNICAL TRAINING</a></li><li><a href="#">CERTIFICATION</a></li><li><a href="#">ALUMNI NETWORK</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="skills">
+      <button class="mobile-menu-btn" id="mobSkills"><a href="skill.html">SKILLS</a></button>
+      <ul class="mobile-submenu" id="mobSubSkills">
+        <li><a href="#">DIAGNOSTICS</a></li><li><a href="#">SOFTWARE UPDATES</a></li><li><a href="#">PARTS CATALOG</a></li><li><a href="#">TECH SUPPORT</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="mobifix">
+      <button class="mobile-menu-btn" id="mobMobifix"><a href="mobi-fix.html">MOBIFIX</a></button>
+      <ul class="mobile-submenu" id="mobSubMobifix">
+        <li><a href="#">MOBILE SOLUTIONS</a></li><li><a href="#">REPAIR NETWORK</a></li><li><a href="#">WARRANTY</a></li><li><a href="#">ENTERPRISE</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="autofix">
+      <button class="mobile-menu-btn" id="mobAutofix"><a href="autofix.html">AUTOFIX</a></button>
+      <ul class="mobile-submenu" id="mobSubSkills">
+        <li><a href="#">WORKSHOPS</a></li><li><a href="#">E‑LEARNING</a></li><li><a href="#">ASSESSMENTS</a></li><li><a href="#">INSTRUCTORS</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="mobile-login-btn" id="mobileLoginBtn">LOGIN</button>
+</div>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+
+<!-- login modal (professional card with name + password) -->
+<div class="modal-overlay" id="loginModal">
+  <div class="login-card">
+    <h2>🔐  access</h2>
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" id="loginName" placeholder="e.g. Alex Chen" value="demo.user">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="········" value="pass123">
+    </div>
+    <button class="login-action" id="loginSubmitBtn">SIGN IN</button>
+    <button class="cancel-link" id="closeModalBtn">cancel</button>
+  </div>
+</div>
+
+  <!-- Hero -->
+  <main>
+    <section id="home" class="hero reveal">
+      <div class="bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="left reveal">
+          <h1>Secure scholarships & study placements in China with Breafric</h1>
+          <p>We help Nigerian students find funded opportunities and guide them from application to arrival — fast, reliable, and compliant.</p>
+          <div class="cta">
+            <a href="#register" class="primary cta-btn">Get Started</a>
+            <a href="#contact" class="ghost">Contact Us</a>
+          </div>
+        </div>
+        <div class="right reveal" style="max-width:380px;display:none">
+          <!-- Optional card, hidden by default; you can enable or add an image / form here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="Our achievements" class="reveal">
+      <div class="section-title">
+        <h2>Our Achievements</h2>
+      </div>
+      <div class="section-inner">
+        <div class="achievements-grid">
+          <div class="stat">
+            <h3>120+</h3>
+            <p>Students placed in Chinese universities</p>
+          </div>
+          <div class="stat">
+            <h3>85%</h3>
+            <p>Scholarship success rate</p>
+          </div>
+          <div class="stat">
+            <h3>10+</h3>
+            <p>Partner institutions in China</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about us" class="about reveal">
+      <div class="section-title">
+        <h2>About Breafric</h2>
+      </div>
+      <div class="section-inner">
+        <div class="about card">
+          <p>BREAFRIC CONSULTING SERVICES LTD is in partnership with the Belt and
+  Road Overseas Education based in Shanghai, the economic hub of China in the
+  context of the Belt and Road Initiative aimed at increasing China-Africa co-operation.<br><br> Since its establishment, the Belt and Road Education Initiative has
+  been dedicated to providing Brilliant, Reliable and Efficient services for students
+  from Africa and countries along the Belt and Road, providing solutions for the
+  international development of Chinese Universities and has been aiming to build
+  a brand of ‘Study in China’.<br><br>
+  At the end of 2023, BRE had successfully served
+  more than 12,000 international students from over 60 countries in Asia, Africa
+  and Oceania to study and live in China.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Breafric -->
+    <section id="why" class="reveal">
+      <div class="section-title"><h2>Why Choose Breafric</h2></div>
+      <div class="section-inner">
+        <div class="reasons">
+          <div class="reason">
+            <i class="fa-solid fa-handshake-angle"></i>
+            <div>
+              <h4>Proven Track Record</h4>
+              <p>Years of experience placing students in top Chinese institutions.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+              <h4>Scholarship Experts</h4>
+              <p>We identify scholarships and optimise applications for the best outcomes.</p>
+            </div>
+          </div>
+          <div class="reason">
+            <i class="fa-solid fa-globe"></i>
+            <div>
+              <h4>Full Support</h4>
+              <p>From paperwork to pre-departure guidance — we stand by you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps / How We Guide You -->
+    <section id="steps" class="reveal">
+      <div class="section-title"><h2>How We Guide You</h2></div>
+      <div class="section-inner">
+        <div class="steps">
+          <div class="step">
+            <i class="fa-solid fa-pencil"></i>
+            <h4>1. Profile Assessment</h4>
+            <p>We evaluate your academic background and match the right programmes.</p>
+          </div>
+          <div class="step">
+            <i class="fa-solid fa-file-lines"></i>
+            <h4>2. Application & Docs</h4>
+            <p>We help prepare and submit scholarship & university applications.</p>
+          </div>
+          <div class="step">
+            <i class="fa-solid fa-plane-up"></i>
+            <h4>3. Visa & Logistics</h4>
+            <p>Guidance for visa, travel, and arrival arrangements.</p>
+          </div>
+          <div class="step">
+            <i class="fa-solid fa-user-check"></i>
+            <h4>4. Pre-departure</h4>
+            <p>Orientation, language tips and cultural prep so you're ready to go.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials reveal">
+      <div class="section-title"><h2>What Our Students Say</h2></div>
+      <div class="section-inner">
+        <div class="carousel">
+          <div class="slides" id="slides">
+            <div class="slide">
+              <p>Breafric helped me secure a full scholarship to study Engineering in Beijing. Their team was available every step of the way.</p>
+              <div class="who">— Aisha O.</div>
+            </div>
+            <div class="slide">
+              <p>Excellent support and clear guidance. I arrived in China with confidence thanks to their pre-departure session.</p>
+              <div class="who">— Emmanuel K.</div>
+            </div>
+            <div class="slide">
+              <p>Fast, professional, and effective. Highly recommend Breafric to anyone seeking study opportunities abroad.</p>
+              <div class="who">— Miriam T.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- How to Apply Expandable Section -->
+<section id="apply" class="section">
+<h2>How to Apply</h2>
+<div class="apply-box" id="applyBox">
+<div class="apply-header" id="applyHeader">
+<h3>Click here to see how to apply</h3>
+<span class="arrow" id="applyArrow">▼</span>
+</div>
+
+
+<div class="expand-content" id="applyContent">
+<h3>Application Guide</h3>
+<p>Follow the steps below to begin your scholarship application:</p>
+<ol style="text-align:left;max-width:600px;margin:auto;">
+<li>Download the official application PDF.</li>
+<li>Fill in all required personal and academic details.</li>
+<li>Attach all required documents (passport, transcripts, etc.).</li>
+<li>Submit the completed form to our office or upload it online.</li>
+</ol>
+<a href="1.BRE Application Form-V4.doc" download class="cta" style="display:inline-block;margin-top:15px;">Download Application PDF</a>
+</div>
+</div>
+</section>
+
+
+<!-- Extra Expandable Links Section -->
+<section id="extras" class="section">
+<h2>More Information</h2>
+
+
+<p class="expand-link" data-target="info1" style="cursor:pointer;color:var(--red);font-weight:bold;text-decoration:underline;">• Click to view Admission Requirements</p>
+<div id="info1" class="expand-content">
+<p>Here are the full admission requirements you must meet before applying.</p>
+</div>
+
+
+<p class="expand-link" data-target="info2" style="cursor:pointer;color:var(--red);font-weight:bold;text-decoration:underline;">• Click to view Available Programs</p>
+<div id="info2" class="expand-content">
+<p>A complete list of programs offered in partner universities across China.</p>
+</div>
+</section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="section-title"><h2>Contact Us</h2></div>
+      <div class="section-inner">
+        <div class="contact-grid">
+          <!-- Left: Address and Map -->
+          <div class="contact-left">
+            <h4>Office</h4>
+            <div class="meta">
+              <p><strong>Address:</strong>Suite D24 3rd floor, Joy good mall, Majek Sangotedo, Lekki-Epe, Expressway Lagos.</p>
+              <p><strong>Phone:</strong>+234 90 5886 0395 </p>
+              <p><strong>Email:</strong>Breafric@gmail.com </p>
+              <p><strong>Office Hours:</strong> Mon - Fri, 9:00 — 17:00</p>
+            </div>
+
+            <!-- Embedded Google Map (change src to your exact office) -->
+            <div style="margin-top:12px;border-radius:8px;overflow:hidden">
+              <iframe title="Breafric location" src="https://www.google.com/maps?q=Joy+Good+Mall+Majek+Sangotedo+Lagos&output=embed" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+
+          <!-- Right: Contact Form -->
+          <div class="contact-right">
+            <h4>Send a Message</h4>
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" />
+              </div>
+              <div class="form-group">
+                <label for="country">Where do you want to study?</label>
+                <select id="country" name="country" required>
+                  <option value="China">China</option>
+                  <option value="UK">UK</option>
+                  <option value="USA">USA</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+              </div>
+              <button type="submit" class="form-submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid reveal">
+      <div>
+        <h4> Breafric Academy</h4>
+        <p>
+        
+  </p> 
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul style="list-style:none;padding:0;margin:0">
+          <li><a href="#about">About</a></li>
+          <li><a href="#steps">How it Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+234 70 6173 0628 </p>
+        <p>breafricconsultatant@gmail.com</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="socials">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> Breafric. All rights reserved.</div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="whatsapp" href="https://wa.me/+234 70 6173 0628 " target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span style="font-weight:700">Chat</span>
+  </a>
+
+  <!-- ======================
+       JavaScript
+       ====================== -->
+  <script>
+     
+       
+    // Set year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+   
+
+    // Smooth scroll offset (for sticky header) - optional enhancement
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.startsWith('#') && href.length > 1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el){
+            const y = el.getBoundingClientRect().top + window.pageYOffset - 68; // header height offset
+            window.scrollTo({top:y,behavior:'smooth'});
+          }
+        }
+      })
+    });
+
+    // Intersection Observer for reveal animations
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    },{threshold:0.12});
+
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.hero .reveal').forEach(el=>observer.observe(el));
+
+    // Testimonials carousel auto-slide
+    const slides = document.getElementById('slides');
+    const total = slides.children.length;
+    let index = 0;
+    function goToSlide(i){
+      slides.style.transform = `translateX(-${i*100}%)`;
+    }
+    function nextSlide(){ index = (index+1) % total; goToSlide(index); }
+    let carouselInterval = setInterval(nextSlide,4000);
+
+    // Pause carousel on hover
+    slides.addEventListener('mouseenter', ()=>clearInterval(carouselInterval));
+    slides.addEventListener('mouseleave', ()=>carouselInterval = setInterval(nextSlide,4000));
+
+    // Contact form handler
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = {
+        name: this.name.value.trim(),
+        email: this.email.value.trim(),
+        phone: this.phone.value.trim(),
+        country: this.country.value,
+        message: this.message.value.trim(),
+        time: new Date().toISOString()
+      };
+
+      // Show confirmation alert to user
+      alert('Thanks ' + (data.name || '') + '! Your message has been received. We will contact you soon.');
+
+      // Log submission to console (replace with actual AJAX / endpoint in production)
+      console.log('Contact form submission:', data);
+
+      // Optional: reset form
+      this.reset();
+    });
+
+    // Accessibility: close nav with escape
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') nav.classList.remove('open');
+    });
+
+    // Scroll Reveal Animation (Slide + Bounce)
+const reveals = document.querySelectorAll('.reveal');
+
+const revealOptions = {
+    threshold: 0.2
+};
+
+const revealOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+        }
+    });
+}, revealOptions);
+
+reveals.forEach(reveal => {
+    revealOnScroll.observe(reveal);
+});
+
+// Expandable clickable text logic (fixed syntax and animated)
+const expandLinks = document.querySelectorAll('.expand-link');
+expandLinks.forEach(link => {
+link.addEventListener('click', () => {
+const targetId = link.dataset.target;
+const target = document.getElementById(targetId);
+if(!target) return;
+
+
+// toggle maxHeight for smooth animation
+if(target.style.maxHeight && target.style.maxHeight !== '0px'){
+target.style.maxHeight = '0px';
+target.classList.remove('open');
+} else {
+target.style.maxHeight = target.scrollHeight + 'px';
+target.classList.add('open');
+}
+});
+});
+
+
+// Apply section toggle
+const applyHeader = document.getElementById('applyHeader');
+const applyContent = document.getElementById('applyContent');
+const applyArrow = document.getElementById('applyArrow');
+if(applyHeader && applyContent){
+applyHeader.addEventListener('click', ()=>{
+if(applyContent.style.maxHeight && applyContent.style.maxHeight !== '0px'){
+applyContent.style.maxHeight = '0px';
+applyContent.classList.remove('open');
+applyArrow.style.transform = 'rotate(0deg)';
+} else {
+applyContent.style.maxHeight = applyContent.scrollHeight + 'px';
+applyContent.classList.add('open');
+applyArrow.style.transform = 'rotate(180deg)';
+}
+});
+}
+// Scroll animation for all sections
+const sections = document.querySelectorAll('.section');
+function checkSections(){
+const triggerBottom = window.innerHeight * 0.85;
+sections.forEach(section=>{
+const top = section.getBoundingClientRect().top;
+if(top < triggerBottom) section.classList.add('visible');
+});
+}
+window.addEventListener('scroll', checkSections);
+checkSections();
+
+ (function() {
+    // ----- elements
+    const mobileToggle = document.getElementById('mobileToggle');
+    const drawer = document.getElementById('mobileDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const modal = document.getElementById('loginModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const loginSubmit = document.getElementById('loginSubmitBtn');
+    const desktopLogin = document.getElementById('desktopLoginBtn');
+    const mobileLogin = document.getElementById('mobileLoginBtn');
+
+    // desktop menu buttons
+    const deskHome = document.getElementById('deskHome');
+    const deskAcademy = document.getElementById('deskAcademy');
+    const deskAutofix = document.getElementById('deskAutofix');
+    const deskMobifix = document.getElementById('deskMobifix');
+    const deskSkills = document.getElementById('deskSkills');
+
+    // mobile buttons
+    const mobHome = document.getElementById('mobHome');
+    const mobAcademy = document.getElementById('mobAcademy');
+    const mobAutofix = document.getElementById('mobAutofix');
+    const mobMobifix = document.getElementById('mobMobifix');
+    const mobSkills = document.getElementById('mobSkills');
+
+    // mobile submenus
+    const subHome = document.getElementById('mobSubHome');
+    const subAcademy = document.getElementById('mobSubAcademy');
+    const subAutofix = document.getElementById('mobSubAutofix');
+    const subMobifix = document.getElementById('mobSubMobifix');
+    const subSkills = document.getElementById('mobSubSkills');
+
+    const desktopBtns = [deskHome, deskAcademy, deskAutofix, deskMobifix, deskSkills];
+    const mobileBtns = [mobHome, mobAcademy, mobAutofix, mobMobifix, mobSkills];
+    const mobileSubs = [subHome, subAcademy, subAutofix, subMobifix, subSkills];
+    const pageNames = ['HOME', 'ACADEMY', 'AUTOFIX', 'MOBIFIX', 'SKILLS'];
+    const hints = [
+      '●  home · overview, global, investors, careers',
+      '●  academy · leadership, technical, certification, alumni',
+      '●  autofix · diagnostics, updates, parts, support',
+      '●  mobifix · mobile solutions, repair network, warranty, enterprise',
+      '●  skills · workshops, e‑learning, assessments, instructors'
+    ];
+
+    // ---- drawer functions
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('active');
+    }
+    function openDrawer() {
+      drawer.classList.add('open');
+      overlay.classList.add('active');
+    }
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+    overlay.addEventListener('click', closeDrawer);
+
+    // set active page
+    function setActivePage(index) {
+      desktopBtns.forEach(btn => btn.classList.remove('active'));
+      if (desktopBtns[index]) desktopBtns[index].classList.add('active');
+      mobileBtns.forEach(btn => btn.classList.remove('active'));
+      if (mobileBtns[index]) mobileBtns[index].classList.add('active');
+
+      document.getElementById('pageTitle').innerText = pageNames[index];
+      document.getElementById('hintMessage').innerText = hints[index];
+    }
+
+    // desktop listeners (no submenu toggle, only active)
+    desktopBtns.forEach((btn, i) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActivePage(i);
+      });
+    });
+
+    // mobile: toggle submenu + active
+    mobileBtns.forEach((btn, i) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActivePage(i);
+        // toggle submenu
+        if (mobileSubs[i].classList.contains('show')) {
+          mobileSubs[i].classList.remove('show');
+        } else {
+          mobileSubs[i].classList.add('show');
+        }
+      });
+    });
+
+    // submenu links (keep active page consistent, but we don't force change)
+    document.querySelectorAll('.mobile-submenu a, .dropdown-panel a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // You could set active based on parent if needed, but for demo we keep simplicity
+      });
+    });
+
+    setActivePage(0); // home
+
+    // ---- LOGIN modal
+    function openLoginModal() {
+      modal.style.visibility = 'visible';
+      modal.style.opacity = 1;
+      closeDrawer(); // close mobile drawer if open
+    }
+    function closeLoginModal() {
+      modal.style.visibility = 'hidden';
+      modal.style.opacity = 0;
+    }
+
+    [desktopLogin, mobileLogin].forEach(btn => {
+      if (btn) btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLoginModal();
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeLoginModal);
+    loginSubmit.addEventListener('click', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('loginName').value;
+      const pass = document.getElementById('loginPass').value;
+      if (name.trim() && pass.trim()) {
+        alert(`Welcome, ${name} (secure demo)`);
+        closeLoginModal();
+      } else {
+        alert('please enter credentials');
+      }
+    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeLoginModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLoginModal(); });
+  })(); 
+
+
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>dominant skills · white · red accent</title>
+    <!-- Google Font + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;  /* white theme background */
+            color: #1e1e1e;              /* dark text for contrast */
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* color palette – white background, black text, red accents */
+        :root {
+            --pure-white: #ffffff;
+            --off-white: #f9fafc;
+            --light-gray: #eef1f5;
+            --black: #1e1e1e;
+            --black-soft: #2d2d2d;
+            --red: #e11d2f;          /* vibrant red */
+            --red-dark: #b01020;
+            --gray-border: #d0d7de;
+            --text-light: #5e6f88;
+        }
+
+        /* containers */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        /* typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--black);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--red);
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid var(--red);
+            color: var(--black);
+            padding: 0.9rem 2.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+        .btn-primary {
+            background: var(--red);
+            border: 1.5px solid var(--red);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--black);
+        }
+
+        /* scroll reveal & slide animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .slide-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active, .slide-left.active, .slide-right.active {
+            opacity: 1;
+            transform: translate(0,0);
+        }
+        /* --- header / navigation (fully responsive, NO red stroke) --- */
+    .header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: #ffffff;
+      /* red border completely removed */
+      padding: 0 2rem;
+      z-index: 500;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02); /* subtle depth, no color */
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      color: #000000;
+      line-height: 1;
+    }
+    .logo .red-dot {
+      color: #da1e1e;
+      margin-right: 2px;
+    }
+
+    /* --- desktop menu (horizontal) --- */
+    .desktop-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      height: 100%;
+    }
+
+    .menu-item {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: none;
+      padding: 0 1.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #222;
+      height: 100%;
+      cursor: pointer;
+      transition: 0.1s;
+      letter-spacing: 0.3px;
+      border-bottom: 3px solid transparent; /* kept transparent for active, no red line unless active */
+      white-space: nowrap;
+    }
+    .menu-btn a{
+      color: #222;
+      cursor: pointer;
+      font-style: bold;
+      white-space: nowrap;
+    }
+    .menu-btn a:hover{
+      color: #da1e1e;
+    }
+    .menu-btn:hover {
+      color: #da1e1e;
+    }
+
+    .menu-btn.active {
+      border-bottom-color: #da1e1e; /* only active page gets thin red line */
+      color: #000000;
+      font-weight: 600;
+    }
+
+    /* dropdown panel – clean, minimal */
+    .dropdown-panel {
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 0;
+      background: #ffffff;
+      border: 1px solid #e0e0e0; /* neutral grey border */
+      border-top: none;
+      min-width: 240px;
+      padding: 1rem 0;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-2px);
+      transition: 0.2s ease;
+      z-index: 600;
+    }
+
+    .logo img{
+      width: 100px;
+      height: 100px;
+    }
+
+    .menu-item:hover .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-panel a {
+      display: block;
+      padding: 0.7rem 1.8rem;
+      color: #1e1e1e;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 450;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .dropdown-panel a:hover {
+      background: #f2f2f2;
+      border-left-color: #da1e1e; /* subtle red accent on hover */
+      color: #000000;
+    }
+
+    /* login button (desktop) - minimal */
+    .login-btn-desktop {
+      background: #000000;
+      border: 2px solid #000000; /* black border, no red */
+      padding: 0.5rem 2rem;
+      border-radius: 0px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: 0.15s;
+      margin-left: 1rem;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .login-btn-desktop:hover {
+      background: #da1e1e;
+      border-color: #da1e1e; /* red on hover, but no permanent red stroke */
+      color: #ffffff;
+    }
+
+    /* --- mobile hamburger + drawer --- */
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      width: 48px;
+      height: 48px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 2px solid #000000;
+      background: #ffffff;
+    }
+    .mobile-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #000000;
+      transition: 0.2s;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 320px;
+      max-width: 85%;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #e0e0e0; /* neutral grey border, no red */
+      box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+      z-index: 900;
+      padding: 2.5rem 1.5rem 2rem;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.35);
+      z-index: 800;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.25s;
+    }
+    .drawer-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* mobile menu list */
+    .mobile-menu-list {
+      list-style: none;
+    }
+    .mobile-menu-item {
+      margin-bottom: 0.2rem;
+    }
+
+    .mobile-menu-btn  {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1rem 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: left;
+      color: #000000;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn a{
+          width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1rem 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: left;
+      color: #000000;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+   
+
+
+    .mobile-menu-btn .active{
+      color: #da1e1e;
+      font-weight: 500;
+    }
+    .mobile-menu-btn :hover{
+      color: #da1e1e;
+      font-weight: 500;
+
+    }
+
+
+    .mobile-submenu {
+      list-style: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      background: #fafafa;
+      padding-left: 1rem;
+    }
+
+    
+
+    
+
+
+
+    .mobile-submenu a.show {
+      max-height: 280px;
+      margin-bottom: 0.8rem;
+    }
+    .mobile-submenu a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: #333;
+      text-decoration: none;
+      font-size: 1rem;
+      border-left: 2px solid transparent;
+      transition: 0.1s;
+    }
+.mobile-submenu a.show {
+      max-height: 280px;
+      margin-bottom: 0.8rem;
+    }
+
+    .mobile-submenu a:hover {
+      border-left-color: #da1e1e;
+      background: #f0f0f0;
+    }
+
+    .mobile-login-btn {
+      width: 100%;
+      background: #000000;
+      border: 2px solid #000000; /* black border */
+      padding: 1rem;
+      font-weight: 700;
+      color: white;
+      font-size: 1.2rem;
+      margin-top: 2rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .mobile-login-btn:hover {
+      background: #da1e1e;
+      border-color: #da1e1e;
+      color: white;
+    }
+
+    /* main content area */
+    .content {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      width: 100%;
+    }
+
+    .page-card {
+      background: #ffffff;
+      border: 1px solid #eaeaea; /* very light grey border */
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-card h1 {
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: #000000;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .page-card p {
+      font-size: 1.2rem;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+
+    .hint {
+      background: #000000;
+      color: #ffffff;
+      padding: 1rem 2rem;
+      border-left: 4px solid #da1e1e; /* subtle red accent only on hint */
+      font-weight: 450;
+      display: inline-block;
+    }
+
+    /* --- LOGIN CARD (professional, minimal) --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .login-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0; /* neutral grey border */
+      padding: 2.5rem 2.5rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.3);
+    }
+    .login-card h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #000;
+      margin-bottom: 2rem;
+    }
+    .field {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .field label {
+      display: block;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #ddd;
+      font-size: 1rem;
+      transition: 0.1s;
+      background: #fff;
+    }
+    .field input:focus {
+      border-color: #000000;
+      outline: none;
+    }
+    .login-action {
+      width: 100%;
+      background: #000000;
+      border: 2px solid #000000;
+      padding: 1rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.1s;
+      margin: 1.5rem 0 0.8rem;
+    }
+    .login-action:hover {
+      background: #da1e1e;
+      border-color: #da1e1e;
+    }
+    .cancel-link {
+      background: transparent;
+      border: none;
+      color: #444;
+      text-decoration: underline;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .cancel-link:hover {
+      color: #da1e1e;
+    }
+
+    /* responsive breakpoints */
+    @media (max-width: 1023px) {
+      .desktop-menu {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+    }
+    @media (min-width: 1024px) {
+      .mobile-drawer, .drawer-overlay {
+        display: none;
+      }
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+ 
+        /* HERO SECTION with stock photo (black lady sowing) */
+        .hero {
+            padding:10rem 0 5rem;
+            background: var(--pure-white);
+            
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1 1 380px;
+            margin-top:85px;
+        }
+        .hero-badge {
+            color: var(--red);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            line-height: 1.1;
+            margin-top: 1.2rem;
+        }
+        .hero-content h1 span {
+            color: var(--red);
+            border-bottom: 3px solid var(--red);
+        }
+        .hero-sub {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 1.5rem 0 2rem;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        /* hero image - simulating a stock photo of black lady sowing (via placeholder + icon) */
+        .hero-image {
+            flex: 1 1 340px;
+            background: #f2e9e4;  /* warm neutral background for photo feel */
+            border-radius: 30px;
+            padding: 1.5rem 1.5rem 0 1.5rem;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            width:200px;
+            height:200px;
+            margin-bottom:180px;
+        }
+        .hero-image img.portrait-svg {
+            width: 200px;
+            max-width: 320px;
+            height: 350px;
+            display: block;
+            margin: 0 auto;
+            border-radius: 20px 20px 0 0;
+        }
+        .hero-image p.caption {
+            margin: 1rem 0 0.8rem;
+            font-weight: 500;
+            color: var(--black-soft);
+            background: white;
+            padding: 0.5rem;
+            border-radius: 40px;
+            border: 1px solid var(--light-gray);
+        }
+        .hero-image i { color: var(--red); margin-right: 0.3rem; }
+
+        /* FEATURES CARDS */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .feature-card {
+            background: var(--off-white);
+            border: 1px solid var(--light-gray);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--red);
+            box-shadow: 0 15px 30px -12px rgba(225,29,47,0.2);
+            transform: translateY(-6px);
+        }
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--red);
+            margin-bottom: 1.5rem;
+        }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+        .feature-card p { color: var(--text-light); }
+
+        /* COURSES + DURATION */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+        .course-item {
+            background: var(--off-white);
+            border: 1px solid var(--light-gray);
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            transition: 0.2s;
+        }
+        .course-item:hover {
+            border-left: 6px solid var(--red);
+        }
+        .course-item h3 { font-size: 1.6rem; }
+        .course-item .duration-badge {
+            background: var(--red);
+            color: white;
+            font-weight: 700;
+            padding: 0.3rem 1.2rem;
+            display: inline-block;
+            margin: 1rem 0 0.5rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .course-item .time-detail { color: var(--text-light); }
+
+        /* HOW TO APPLY (simple steps) */
+        .apply-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .step {
+            background: var(--off-white);
+            border: 1px solid var(--light-gray);
+            border-radius: 28px;
+            padding: 2rem 2rem;
+            flex: 1 1 200px;
+            text-align: center;
+        }
+        .step .step-num {
+            background: var(--red);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+        .step h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .step p { color: var(--text-light); }
+
+        /* TESTIMONIALS (students) */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .testimonial-card {
+            background: var(--pure-white);
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+        }
+        .testimonial-card i.fa-quote-left {
+            color: var(--red);
+            font-size: 1.8rem;
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--black-soft);
+            margin-bottom: 1.5rem;
+        }
+        .student {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .student img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            object-fit: cover;
+        }
+        .student strong { display: block; font-size: 1rem; }
+        .student span { color: var(--red); font-size: 0.9rem; }
+
+        /* CONTACT */
+        .contact-row {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .contact-info { flex: 1 1 250px; }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--red);
+            width: 40px;
+        }
+        .contact-form {
+            flex: 2 1 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .contact-form input, .contact-form textarea {
+            background: var(--off-white);
+            border: 1px solid var(--light-gray);
+            padding: 1rem;
+            font-family: 'Inter', sans-serif;
+            border-radius: 14px;
+            outline: none;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--red);
+        }
+
+        /* FOOTER */
+
+        /* ======================
+       Footer
+       ====================== */
+    #footer1{background:#0b0b0b;color:#fff;padding:40px 20px}
+    .footer-grid{max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .footer-grid h4{margin-top:0;color: #fff;}
+    div a{color: #fff;list-style: none;text-decoration: none;}
+    .socials a{display:inline-block;margin-right:8px ;color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding:16px 20px;margin-top:18px;text-align:center;color:rgba(255,255,255,0.6)}
+    @media(max-width:900px){.footer-grid{grid-template-columns:repeat(1,1fr)}}
+
+
+        /* ----- WHATSAPP FLOATER (red background) ----- */
+        .wa-floater {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;  /* whatsapp green, but we override to red */
+            background: var(--red); /* solid red as requested */
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 25px rgba(225,29,47,0.4);
+            z-index: 99;
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+        .wa-floater:hover {
+            transform: scale(1.1);
+            background: #b01020; /* darker red */
+        }
+
+        /* BACK TO TOP ARROW */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--black);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 98;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            text-decoration: none;
+        }
+        .back-to-top:hover {
+            background: var(--red);
+            color: white;
+        }
+
+        /* adjust bottom if both overlap too much */
+        @media (max-width: 500px) {
+            .wa-floater { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 2rem; }
+            .back-to-top { bottom: 90px; right: 20px; }
+        }
+
+        /* placeholder image for student testimonial (circular) */
+        .student-img-placeholder {
+            background: #cfcfcf;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="images\20260312_131953.png">
+    </div>
+
+    <!-- DESKTOP MENU (horizontal, no red stroke) -->
+    <div class="desktop-menu">
+      <!-- home -->
+      <div class="menu-item" data-page="home">
+        <button class="menu-btn" ><a href="home.html">Home</a></button>
+        <div class="dropdown-panel">
+          <a href="#About us">About Us</a>
+          <a href="#Our Divisions">Our divisions</a>
+          <a href="#Why Choose Us ">Why Choose Us</a>
+          <a href="#Trusted By">Our Trusted Partners</a>
+          <a href="#Contact Us">Contact Us</a>
+        </div>
+      </div>
+      <!-- academy -->
+      <div class="menu-item"   >
+        <button class="menu-btn"><a href="academy.html">Academy</a></button>
+        <div class="dropdown-panel">
+          <a href="#acheivements">Our achievements</a>
+          <a href="#About">About Breafric Academy</a>
+          <a href="#why">Why Us</a>
+          <a href="#Services">Services</a>
+          <a href="#Testimionials">Testimionials</a>
+           <a href="#Apply">Apply Now</a>
+            <a href="#Contact">Contact Us</a>
+        </div>
+      </div>
+      <!-- autofix -->
+      <div class="menu-item" data-page="skills">
+        <button class="menu-btn" id="deskAutofix"><a href="skill.html">Skill</a></button>
+        <div class="dropdown-panel">
+          <a href="#Choose">Choose Us</a>
+          <a href="#Courses">Courses and Duration</a>
+          <a href="#apply">Apply Now</a>
+          <a href="#testimionials">Testimionials</a>
+           <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+      <!-- mobifix -->
+      <div class="menu-item" data-page="mobifix">
+        <button class="menu-btn" id="deskMobifix"><a href="mobi-fix.html">Mobifix</a></button>
+        <div class="dropdown-panel">
+          <a href="#">Why Us</a>
+          <a href="#">Speak with a technician</a>
+          <a href="#">Report Phone Problem</a>
+          <a href="#">Upload Phone Photo</a>
+          <a href="#">Testimionials</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+      <!-- skills -->
+      <div class="menu-item" data-page="autofix">
+        <button class="menu-btn" id="deskAutofix"><a href=autofix.html>Autofix</a><button>
+        <div class="dropdown-panel">
+          <a href="#">Our Services</a>
+          <a href="#">Choose Us</a>
+          <a href="#">Book Online</a>
+          <a href="#">Trusted By</a>
+         <a href="#">Testimionials</a>
+         <a href="#">Contact Us</a> 
+        </div>
+      </div>
+
+      <button class="login-btn-desktop" id="desktopLoginBtn">LOGIN</button>
+    </div>
+
+    <!-- mobile toggle (hamburger) -->
+    <button class="mobile-toggle" id="mobileToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- mobile drawer (slide-in) -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <ul class="mobile-menu-list">
+    <li class="mobile-menu-item" data-page="home">
+      <button class="mobile-menu-btn" id="mobHome"><a href="home.html">HOME</a></button>
+      <ul class="mobile-submenu" id="mobSubHome">
+        <li><a href="#">CORPORATE OVERVIEW</a></li><li><a href="#">GLOBAL PRESENCE</a></li><li><a href="#">INVESTOR RELATIONS</a></li><li><a href="#">CAREERS</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="academy">
+      <button class="mobile-menu-btn" id="mobAcademy"><a href="academy.html">ACADEMY</a></button>
+      <ul class="mobile-submenu" id="mobSubAcademy">
+        <li><a href="#">LEADERSHIP PROGRAM</a></li><li><a href="#">TECHNICAL TRAINING</a></li><li><a href="#">CERTIFICATION</a></li><li><a href="#">ALUMNI NETWORK</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="skills">
+      <button class="mobile-menu-btn" id="mobSkills"><a href="skill.html">SKILLS</a></button>
+      <ul class="mobile-submenu" id="mobSubSkills">
+        <li><a href="#">DIAGNOSTICS</a></li><li><a href="#">SOFTWARE UPDATES</a></li><li><a href="#">PARTS CATALOG</a></li><li><a href="#">TECH SUPPORT</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="mobifix">
+      <button class="mobile-menu-btn" id="mobMobifix"><a href="mobi-fix.html">MOBIFIX</a></button>
+      <ul class="mobile-submenu" id="mobSubMobifix">
+        <li><a href="#">MOBILE SOLUTIONS</a></li><li><a href="#">REPAIR NETWORK</a></li><li><a href="#">WARRANTY</a></li><li><a href="#">ENTERPRISE</a></li>
+      </ul>
+    </li>
+    <li class="mobile-menu-item" data-page="autofix">
+      <button class="mobile-menu-btn" id="mobAutofix"><a href="autofix.html">AUTOFIX</a></button>
+      <ul class="mobile-submenu" id="mobSubSkills">
+        <li><a href="#">WORKSHOPS</a></li><li><a href="#">E‑LEARNING</a></li><li><a href="#">ASSESSMENTS</a></li><li><a href="#">INSTRUCTORS</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="mobile-login-btn" id="mobileLoginBtn">LOGIN</button>
+</div>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+
+<!-- login modal (professional card with name + password) -->
+<div class="modal-overlay" id="loginModal">
+  <div class="login-card">
+    <h2>🔐  access</h2>
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" id="loginName" placeholder="e.g. Alex Chen" value="demo.user">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="········" value="pass123">
+    </div>
+    <button class="login-action" id="loginSubmitBtn">SIGN IN</button>
+    <button class="cancel-link" id="closeModalBtn">cancel</button>
+  </div>
+</div>
+    <!-- dummy sections to see transparency and fixed behaviour -->
+    <!-- FIXED BUTTONS -->
+    <a href="https://wa.me/1234567890" target="_blank" class="wa-floater" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+    <!-- dummy sections to see transparency and fixed behaviour -->
+  
+    <!-- HERO with stock photo of black lady sowing -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-content slide-left">
+                <div class="hero-badge">#Join the winning team</div>
+                <h1>Breafric academy <span>in partnership with </span>Belfang</h1>
+                <p class="hero-sub">teaches practical skills, boost your income and help you launch your business.</p>
+                <div class="hero-actions">
+                    <a href="#courses" class="btn btn-primary">explore courses</a>
+                    <a href="#apply" class="btn">how to apply</a>
+                </div>
+            </div>
+          
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="container">
+            <h2 class="reveal">why dominant skills</h2>
+            <div class="features-grid">
+                <div class="feature-card slide-left" style="transition-delay:0.1s">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>accelerated</h3>
+                    <p>Intensive modules built for rapid mastery – weeks not years.</p>
+                </div>
+                <div class="feature-card slide-left" style="transition-delay:0.2s">
+                    <i class="fas fa-globe"></i>
+                    <h3>worldwide network</h3>
+                    <p>Join alumni in 30+ countries. dominant workforce globally.</p>
+                </div>
+                <div class="feature-card slide-left" style="transition-delay:0.3s">
+                    <i class="fas fa-certificate"></i>
+                    <h3>red-sealed</h3>
+                    <p>Certificates recognised by partner industries.</p>
+                </div>
+                <div class="feature-card slide-left" style="transition-delay:0.4s">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>flexible entry</h3>
+                    <p>Rolling admissions. start within 24h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES + DURATION -->
+    <section id="courses">
+        <div class="container">
+            <h2 class="reveal">COURSES RELEVANT FOR AUTOMOBILE INDUSTRY</h2>
+            <div class="courses-grid">
+                <div class="course-item slide-left" style="transition-delay:0.05s">
+                    <h3>Advanced Auto-mechanics & Diagnostics</h3>
+                    <span class="duration-badge">≈ 8 weeks</span>
+                    <p class="time-detail">Engine Performance Tuning · Electric Fault Tracing · OBD-2 diagnostics and scanner mastery</p>
+                </div>
+                <div class="course-item slide-left" style="transition-delay:0.1s">
+                    <h3>EV Systems & Hybrid Maintainance</h3>
+                    <span class="duration-badge">≈ 9-16 weeks</span>
+                    <p class="time-detail">EV architecture · Hybrid Systems</p>
+                </div>
+                <div class="course-item slide-left" style="transition-delay:0.15s">
+                    <h3>Mechatronics & Mobile Garage Operations</h3>
+                    <span class="duration-badge">≈ 17-20 weeks</span>
+                    <p class="time-detail">Senior Intergration · Microcontroller programming · Smart Garage Setup</p>
+                </div>
+                <div class="course-item slide-left" style="transition-delay:0.2s">
+                    <h3>Final Qualification & Launch</h3>
+                    <span class="duration-badge">≈ 21-24weeks</span>
+                    <p class="time-detail">Certification Exam · Launch Support · Enrichment task</p>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES + DURATION -->
+    <section id="courses">
+        <div class="container">
+            <h2 class="reveal">ENRICHMENT TRACKS</h2>
+            <div class="courses-grid">
+                <div class="course-item slide-left" style="transition-delay:0.05s">
+                    <h3>Theory Examination</h3>
+                    <span class="duration-badge">≈ 90 Minutes Total Marks:100</span>
+                    <p class="time-detail">Auto Mechanics · Mobile Garage Operations · Entrepreneurship</p>
+                </div>
+                <div class="course-item slide-left" style="transition-delay:0.1s">
+                    <h3>Practical Examination</h3>
+                    <span class="duration-badge">≈ 2-3 hours Total Marks:100 </span>
+                    <p class="time-detail">Vehicle Fault Diagonisis · EV Safety Drill </p>
+                </div>
+                <div class="course-item slide-left" style="transition-delay:0.15s">
+                    <h3>Business Pitch & Interview</h3>
+                    <span class="duration-badge">≈ 20 minutes Total Marks 50</span>
+                    <p class="time-detail">Business Plan Presentation· Interview with Panel</p>
+                </div>
+                <div class="course-item slide-left" style="transition-delay:0.2s">
+                    <h3>Post-Qualification Benefits</h3>
+                    <span class="duration-badge">≈ Breafric Certified Mobile Technician</span>
+                    <p class="time-detail">access to starter kit · Onboarding to Breafric Service app ·Option to lease mobile garage unit</p>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW TO APPLY -->
+    <section id="apply">
+        <div class="container">
+            <h2 class="reveal">how to apply</h2>
+            <div class="apply-steps">
+                <div class="step slide-left" style="transition-delay:0.1s">
+                    <div class="step-num">1</div>
+                    <h3>choose course</h3>
+                    <p>Browse our catalog and pick your path.</p>
+                </div>
+                <div class="step slide-left" style="transition-delay:0.2s">
+                    <div class="step-num">2</div>
+                    <h3>online form</h3>
+                    <p>Fill the short application (2min).</p>
+                </div>
+                <div class="step slide-left" style="transition-delay:0.3s">
+                    <div class="step-num">3</div>
+                    <h3>skill check</h3>
+                    <p>Quick call or chat with advisor.</p>
+                </div>
+                <div class="step slide-left" style="transition-delay:0.4s">
+                    <div class="step-num">4</div>
+                    <h3>enroll & start</h3>
+                    <p>Receive access and begin within 24h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="reveal">what students say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card slide-left" style="transition-delay:0.1s">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Before joining Breafric, I had zero experience with cars. Today, I can confidently diagnose engine faults and even fix them myself. The training was very practical, not just theory. It changed my life."</p>
+                    <div class="student">
+                        <div class="student-img-placeholder">EO</div>
+                        <div><strong>Emeka O.</strong><span>Mechanical eng.</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card slide-left" style="transition-delay:0.2s">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"I always thought auto mechanics was only for men, but Breafric proved me wrong. The instructors were patient and supportive. Now I earn money fixing cars in my neighborhood."</p>
+                    <div class="student">
+                        <div class="student-img-placeholder">A</div>
+                        <div><strong>Amara M.</strong><span>Certfied Eng.</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card slide-left" style="transition-delay:0.3s">
+                    <i class="fas fa-quote-left"></i>
+                    <p>The red‑sealed certificate opened doors. I got a job even before graduating!</p>
+                    <div class="student">
+                        <div class="student-img-placeholder">T </div>
+                        <div><strong>Thando W.</strong><span>Breafric certified Eng </span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT US -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="reveal">contact us</h2>
+            <div class="contact-row">
+                <div class="contact-info reveal">
+                    <div class="contact-info-item"><i class="fas fa-map-pin"></i>Suite D24 3rd floor, Joy good mall, Majek Sangotedo, Lekki-Epe, Expressway Lagos. </div>
+                    <div class="contact-info-item"><i class="fas fa-phone-alt"></i>+234 70 6173 0628 </div>
+                    <div class="contact-info-item"><i class="fas fa-envelope"></i>Breafricconsulatant @gmail.com  </div>
+                    <div class="contact-info-item"><i class="fas fa-clock"></i> mon‑fri, 9am – 6pm</div>
+                </div>
+                <form class="contact-form slide-right" onsubmit="event.preventDefault(); alert('demo mode — thanks!');">
+                    <input type="text" placeholder="your name" required>
+                    <input type="email" placeholder="email address" required>
+                    <textarea rows="4" placeholder="i'd like to know more about..."></textarea>
+                    <button type="submit" class="btn btn-primary" style="align-self:flex-start;">send message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+   <div id=footer1>
+    <div class="footer-grid reveal">
+      <div>
+        <h4>Breafric Skill acquisition
+            Group
+        </h4>
+        <p>
+        
+  </p> 
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul style="list-style:none;padding:0;margin:0">
+          <li><a href="about.html">About</a></li>
+          <li><a href="#steps.html">How it Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="privacypolicy.html"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>+234 70 6173 0628></p>
+        <p>Breafricconsulatant @gmail.com </p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="socials">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> Breafric Group. All rights reserved.</div>
+  </footer> 
+
+    <!-- scroll reveal activation -->
+    <script>
+
+        (function() {
+            const animated = document.querySelectorAll('.reveal, .slide-left, .slide-right');
+            function activate() {
+                const winH = window.innerHeight;
+                animated.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < winH - 80 && rect.bottom > 20) {
+                        el.classList.add('active');
+                    }
+                });
+            }
+            window.addEventListener('load', activate);
+            window.addEventListener('scroll', () => requestAnimationFrame(activate));
+            window.addEventListener('resize', activate);
+        })();
+
+        (function() {
+    // ----- elements
+    const mobileToggle = document.getElementById('mobileToggle');
+    const drawer = document.getElementById('mobileDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    const modal = document.getElementById('loginModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const loginSubmit = document.getElementById('loginSubmitBtn');
+    const desktopLogin = document.getElementById('desktopLoginBtn');
+    const mobileLogin = document.getElementById('mobileLoginBtn');
+
+    // desktop menu buttons
+    const deskHome = document.getElementById('deskHome');
+    const deskAcademy = document.getElementById('deskAcademy');
+    const deskAutofix = document.getElementById('deskAutofix');
+    const deskMobifix = document.getElementById('deskMobifix');
+    const deskSkills = document.getElementById('deskSkills');
+
+    // mobile buttons
+    const mobHome = document.getElementById('mobHome');
+    const mobAcademy = document.getElementById('mobAcademy');
+    const mobAutofix = document.getElementById('mobAutofix');
+    const mobMobifix = document.getElementById('mobMobifix');
+    const mobSkills = document.getElementById('mobSkills');
+
+    // mobile submenus
+    const subHome = document.getElementById('mobSubHome');
+    const subAcademy = document.getElementById('mobSubAcademy');
+    const subAutofix = document.getElementById('mobSubAutofix');
+    const subMobifix = document.getElementById('mobSubMobifix');
+    const subSkills = document.getElementById('mobSubSkills');
+
+    const desktopBtns = [deskHome, deskAcademy, deskAutofix, deskMobifix, deskSkills];
+    const mobileBtns = [mobHome, mobAcademy, mobAutofix, mobMobifix, mobSkills];
+    const mobileSubs = [subHome, subAcademy, subAutofix, subMobifix, subSkills];
+    const pageNames = ['HOME', 'ACADEMY', 'AUTOFIX', 'MOBIFIX', 'SKILLS'];
+    const hints = [
+      '●  home · overview, global, investors, careers',
+      '●  academy · leadership, technical, certification, alumni',
+      '●  autofix · diagnostics, updates, parts, support',
+      '●  mobifix · mobile solutions, repair network, warranty, enterprise',
+      '●  skills · workshops, e‑learning, assessments, instructors'
+    ];
+
+    // ---- drawer functions
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('active');
+    }
+    function openDrawer() {
+      drawer.classList.add('open');
+      overlay.classList.add('active');
+    }
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    });
+    overlay.addEventListener('click', closeDrawer);
+
+    // set active page
+    function setActivePage(index) {
+      desktopBtns.forEach(btn => btn.classList.remove('active'));
+      if (desktopBtns[index]) desktopBtns[index].classList.add('active');
+      mobileBtns.forEach(btn => btn.classList.remove('active'));
+      if (mobileBtns[index]) mobileBtns[index].classList.add('active');
+
+      document.getElementById('pageTitle').innerText = pageNames[index];
+      document.getElementById('hintMessage').innerText = hints[index];
+    }
+
+    // desktop listeners (no submenu toggle, only active)
+    desktopBtns.forEach((btn, i) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActivePage(i);
+      });
+    });
+
+    // mobile: toggle submenu + active
+    mobileBtns.forEach((btn, i) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActivePage(i);
+        // toggle submenu
+        if (mobileSubs[i].classList.contains('show')) {
+          mobileSubs[i].classList.remove('show');
+        } else {
+          mobileSubs[i].classList.add('show');
+        }
+      });
+    });
+
+    // submenu links (keep active page consistent, but we don't force change)
+    document.querySelectorAll('.mobile-submenu a, .dropdown-panel a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        // You could set active based on parent if needed, but for demo we keep simplicity
+      });
+    });
+
+    setActivePage(0); // home
+
+    // ---- LOGIN modal
+    function openLoginModal() {
+      modal.style.visibility = 'visible';
+      modal.style.opacity = 1;
+      closeDrawer(); // close mobile drawer if open
+    }
+    function closeLoginModal() {
+      modal.style.visibility = 'hidden';
+      modal.style.opacity = 0;
+    }
+
+    [desktopLogin, mobileLogin].forEach(btn => {
+      if (btn) btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLoginModal();
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeLoginModal);
+    loginSubmit.addEventListener('click', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('loginName').value;
+      const pass = document.getElementById('loginPass').value;
+      if (name.trim() && pass.trim()) {
+        alert(`Welcome, ${name} (secure demo)`);
+        closeLoginModal();
+      } else {
+        alert('please enter credentials');
+      }
+    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeLoginModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLoginModal(); });
+  })();
+
+
+
+    </script>
+</body>
+</html>
